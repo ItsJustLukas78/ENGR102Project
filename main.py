@@ -67,6 +67,9 @@ recycling_savings_kg = recycling_reduction_kg_per_week * recycling_factor
 
 total_emissions_kg = (car_emissions_kg + diet_emissions_kg + ac_emissions_kg) - recycling_savings_kg
 
+if total_emissions_kg < 0:
+    total_emissions_kg = 0
+
 sl.header("Your Estimated Weekly Carbon Footprint Based on These Factors")
 sl.metric("Total CO2 Emissions", f"{total_emissions_kg:.1f} kg CO2/week")
 
@@ -75,15 +78,16 @@ sl.metric("Total CO2 Emissions", f"{total_emissions_kg:.1f} kg CO2/week")
 
 us_avg_kg_per_week = 16000 / 52
 
+# Above average mark is 20% higher while below average mark is 20% lower
+below_avg_mark = us_avg_kg_per_week * 0.8
+above_avg_mark = us_avg_kg_per_week * 1.2
 
-if total_emissions_kg < us_avg_kg_per_week * 0.8:
-    comparison = "Your footprint is below average!"
-elif total_emissions_kg > us_avg_kg_per_week * 1.2:
-    comparison = "Your footprint is above average."
+if total_emissions_kg < below_avg_mark:
+    sl.success("Your carbon footprint is below average!")
+elif total_emissions_kg > above_avg_mark:
+    sl.error("Your carbon footprint is above average!")
 else:
-    comparison = "Your footprint is around average."
-
-# Comapre each result with averages 
+    sl.info("Your carbon footprint is around average!")
 
 sl.subheader("How can you change your footprint?")
 
